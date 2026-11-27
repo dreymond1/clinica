@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   TOKENS DE DESIGN — ajuste cores, fontes, raios e sombras aqui.
+   Usados como classes Tailwind: bg-brand-700, text-ink, bg-cream,
+   bg-coral, text-sage-600, rounded-card, shadow-soft etc.
+   ============================================================ */
+@theme {
+  /* Primária: verde-água / teal */
+  --color-brand-50: #effcf9;
+  --color-brand-100: #d5f5ee;
+  --color-brand-200: #aeeadf;
+  --color-brand-300: #77d8c9;
+  --color-brand-400: #3fbfae;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e; /* cor primária principal (AA sobre o fundo) */
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fundo off-white quente */
+  --color-cream: #fafaf7;
+  --color-cream-200: #f3f2ec;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Texto: azul-petróleo escuro */
+  --color-ink: #0b2530;
+  --color-ink-soft: #2c4651;
+
+  /* Destaque para CTA (usar com moderação, sempre com texto ink) */
+  --color-coral: #f59e7b;
+  --color-coral-600: #e9825c;
+  --color-coral-50: #fef3ee;
+
+  /* Neutros esverdeados */
+  --color-sage-50: #f5f7f6;
+  --color-sage-100: #e8eeec;
+  --color-sage-200: #d3ddda;
+  --color-sage-300: #b3c3be;
+  --color-sage-400: #8aa19b;
+  --color-sage-500: #66807a;
+  --color-sage-600: #4f6762; /* menor cinza aceitável para texto (AA) */
+  --color-sage-700: #3e524e;
+
+  /* Status da agenda */
+  --color-status-available: #0f766e;
+  --color-status-pending: #b45309;
+  --color-status-unavailable: #8aa19b;
+
+  /* Tipografia (variáveis criadas por next/font em layout.tsx) */
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Raios e sombras */
+  --radius-card: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(11 37 48 / 0.04), 0 8px 24px -8px rgb(11 37 48 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(11 37 48 / 0.05), 0 18px 40px -12px rgb(11 37 48 / 0.18);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+  /* Foco sempre visível para navegação por teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+  }
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Animação de revelação ao rolar (ativada por components/ui/reveal.tsx) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
