@@ -42,7 +42,19 @@ export async function signInWithPassword(_: unknown, fd: FormData): Promise<Acti
   if (!parsed.success) return { ok: false, message: firstError(parsed.error) };
   const supabase = await getServerSupabase();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return { ok: false, message: "E-mail ou senha incorretos." };
+  if (error) {
+    if (error.code === "email_not_confirmed")
+      return {
+        ok: false,
+        message:
+          "Este e-mail ainda não foi confirmado. No Supabase, em Authentication → Users, confirme o usuário (ou recrie marcando “Auto Confirm User”).",
+      };
+    if (error.code === "invalid_credentials")
+      return { ok: false, message: "E-mail ou senha incorretos." };
+    if (error.status === 429) return { ok: false, message: "Muitas tentativas. Aguarde alguns minutos e tente de novo." };
+    console.error("login", error.code, error.status, error.message);
+    return { ok: false, message: "Não foi possível conectar ao servidor de login. Tente novamente em instantes." };
+  }
   redirect("/admin");
 }
 
