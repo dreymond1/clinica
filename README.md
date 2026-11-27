@@ -77,7 +77,7 @@ npx supabase db push
 
 > O `project-ref` é o trecho `xxxx` de `https://xxxx.supabase.co`.
 
-Sem a CLI, abra **SQL Editor** no painel do Supabase e execute cada arquivo de `supabase/migrations/` **em ordem**.
+**Sem a CLI (mais simples):** abra **SQL Editor → New query** no painel do Supabase, cole todo o conteúdo de `supabase/producao.sql` e clique em **Run**. Ele cria tudo (tabelas, segurança, funções, tempo real) e o expediente padrão, sem dados de exemplo. Rode **uma única vez**. Se você alterar algo em `supabase/migrations/`, gere o arquivo de novo concatenando as migrations na ordem.
 
 **Expediente inicial:** as migrations não criam horários de atendimento. Você pode:
 
