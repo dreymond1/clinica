@@ -45,3 +45,12 @@ describe("painel", () => {
     ).toBe(false);
   });
 });
+
+import { normalizeSupabaseUrl } from "@/lib/env";
+describe("URL do Supabase", () => {
+  it("remove sufixos colados por engano", () => {
+    expect(normalizeSupabaseUrl("https://abc.supabase.co/rest/v1/")).toBe("https://abc.supabase.co");
+    expect(normalizeSupabaseUrl(" https://abc.supabase.co/ ")).toBe("https://abc.supabase.co");
+    expect(normalizeSupabaseUrl("https://abc.supabase.co")).toBe("https://abc.supabase.co");
+  });
+});
