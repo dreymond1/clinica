@@ -53,7 +53,10 @@ export async function signInWithPassword(_: unknown, fd: FormData): Promise<Acti
       return { ok: false, message: "E-mail ou senha incorretos." };
     if (error.status === 429) return { ok: false, message: "Muitas tentativas. Aguarde alguns minutos e tente de novo." };
     console.error("login", error.code, error.status, error.message);
-    return { ok: false, message: "Não foi possível conectar ao servidor de login. Tente novamente em instantes." };
+    return {
+      ok: false,
+      message: `Não foi possível conectar ao servidor de login. Tente novamente em instantes. (código: ${error.code ?? error.name ?? "?"}/${error.status ?? "?"})`,
+    };
   }
   redirect("/admin");
 }
