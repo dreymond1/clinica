@@ -182,14 +182,6 @@ export const gallery = [
   { src: "/images/estrutura-4.svg", alt: "Área de espera [substituir por foto real]" },
 ];
 
-/**
- * Depoimentos — adicione apenas depoimentos REAIS, com autorização por escrito do paciente.
- * Enquanto a lista estiver vazia, a seção mostra um aviso de "adicione aqui".
- * Exemplo de item:
- *   { text: "…", author: "Iniciais ou primeiro nome", context: "Paciente desde 2023" }
- */
-export const testimonials: { text: string; author: string; context?: string }[] = [];
-
 export const faq = [
   {
     q: "Como funciona o agendamento pelo site?",

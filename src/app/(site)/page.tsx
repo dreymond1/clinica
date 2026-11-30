@@ -3,7 +3,6 @@ import { Differentials } from "@/components/landing/differentials";
 import { Services } from "@/components/landing/services";
 import { About } from "@/components/landing/about";
 import { Gallery } from "@/components/landing/gallery";
-import { Testimonials } from "@/components/landing/testimonials";
 import { Faq } from "@/components/landing/faq";
 import { Location } from "@/components/landing/location";
 import { DentistJsonLd } from "@/components/landing/json-ld";
@@ -18,7 +17,6 @@ export default function HomePage() {
       <Services />
       <About />
       <Gallery />
-      <Testimonials />
       <AgendaSection />
       <Faq />
       <Location />

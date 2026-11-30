@@ -30,7 +30,7 @@ Landing page de consultório odontológico com agenda pública em tempo real e p
 
 | O quê | Onde |
 |---|---|
-| Nome, dentista, CRO, endereço, WhatsApp, Instagram, horários exibidos, serviços, diferenciais, FAQ, galeria, **depoimentos** | `src/config/site.ts` (arquivo único) |
+| Nome, dentista, CRO, endereço, WhatsApp, Instagram, horários exibidos, serviços, diferenciais, FAQ, galeria | `src/config/site.ts` (arquivo único) |
 | Cores, fontes, raios, sombras (tokens do Tailwind) | `src/app/globals.css`, bloco `@theme` |
 | Fotos | `public/images/` (substitua os `.svg` por `.jpg`/`.webp` e ajuste o caminho no config) |
 | Política de privacidade | `src/app/(site)/privacidade/page.tsx` |
@@ -39,7 +39,6 @@ Landing page de consultório odontológico com agenda pública em tempo real e p
 
 Proporções das imagens: hero **6:7** (ex.: 1200×1400), dentista **9:11** (900×1100), galeria **4:3** (1200×900).
 
-**Depoimentos:** a lista `testimonials` começa vazia de propósito. Enquanto estiver vazia, o site mostra um aviso "Adicione aqui". Use só depoimentos reais e autorizados por escrito, sem promessa de resultado (normas do CFO).
 
 ---
 
@@ -266,7 +265,6 @@ tests/                      ← Vitest
 - [ ] Fotos reais em `public/images/`, com textos alternativos descritivos
 - [ ] Bio, formação e especialidades reais (só especialidades **registradas** no CRO podem ser anunciadas como tal)
 - [ ] FAQ: convênios e formas de pagamento
-- [ ] Depoimentos reais e autorizados (ou deixe a seção com o aviso, ou remova-a de `src/app/(site)/page.tsx`)
 - [ ] Política de privacidade revisada por um(a) profissional jurídico(a): CNPJ, encarregado (DPO) e prazos
 - [ ] Domínio configurado e `NEXT_PUBLIC_SITE_URL` atualizado
 - [ ] Cadastro público desativado no Supabase e primeiro admin criado
